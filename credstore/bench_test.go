@@ -27,7 +27,6 @@ func BenchmarkFileStore_Save(b *testing.B) {
 	store := credstore.NewTokenFileStore(filepath.Join(b.TempDir(), "tokens.json"))
 	tok := newTestToken("client-1")
 
-	b.ResetTimer()
 	for b.Loop() {
 		if err := store.Save(tok.ClientID, tok); err != nil {
 			b.Fatal(err)
@@ -42,7 +41,6 @@ func BenchmarkFileStore_Load(b *testing.B) {
 		b.Fatal(err)
 	}
 
-	b.ResetTimer()
 	for b.Loop() {
 		if _, err := store.Load("client-1"); err != nil {
 			b.Fatal(err)
@@ -54,7 +52,6 @@ func BenchmarkFileStore_Delete(b *testing.B) {
 	dir := b.TempDir()
 	store := credstore.NewTokenFileStore(filepath.Join(dir, "tokens.json"))
 
-	b.ResetTimer()
 	for i := 0; b.Loop(); i++ {
 		id := fmt.Sprintf("client-%d", i)
 		tok := newTestToken(id)
@@ -79,7 +76,6 @@ func BenchmarkFileStore_SaveMultipleClients(b *testing.B) {
 			}
 			tok := newTestToken("bench-client")
 
-			b.ResetTimer()
 			for b.Loop() {
 				if err := store.Save(tok.ClientID, tok); err != nil {
 					b.Fatal(err)
@@ -96,7 +92,6 @@ func BenchmarkKeyringStore_Save(b *testing.B) {
 	store := credstore.NewTokenKeyringStore("bench-service")
 	tok := newTestToken("client-1")
 
-	b.ResetTimer()
 	for b.Loop() {
 		if err := store.Save(tok.ClientID, tok); err != nil {
 			b.Fatal(err)
@@ -112,7 +107,6 @@ func BenchmarkKeyringStore_Load(b *testing.B) {
 		b.Fatal(err)
 	}
 
-	b.ResetTimer()
 	for b.Loop() {
 		if _, err := store.Load("client-1"); err != nil {
 			b.Fatal(err)
@@ -124,7 +118,6 @@ func BenchmarkKeyringStore_Delete(b *testing.B) {
 	keyring.MockInit()
 	store := credstore.NewTokenKeyringStore("bench-service")
 
-	b.ResetTimer()
 	for i := 0; b.Loop(); i++ {
 		id := fmt.Sprintf("client-%d", i)
 		tok := newTestToken(id)
